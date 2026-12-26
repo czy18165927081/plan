@@ -1,0 +1,9 @@
+[1 Enclosing 只读] Enclosing-a
+[2 nonlocal 计数器] 第 1 次=1, 第 2 次=2, 外层 count=2
+[3 三层嵌套 nonlocal] L2-y / L1-x 被 L3 修改；外层 x=L1-x 被 L3 修改
+[4 nonlocal 外层无绑定] SyntaxError: no binding for nonlocal 'missing' found
+
+=== 下面执行 global 案例（会修改模块级 g） ===
+[执行前] 模块级 g=Global-g
+[5 嵌套内用 global] 内层写后返回=Global-g 已被嵌套函数修改, 外层局部 g=Local-g
+[执行后] 模块级 g=Global-g 已被嵌套函数修改

@@ -1,0 +1,27 @@
+=== 重绑定 vs 原地修改 ===
+
+[1 重绑定 count，无 global]
+  全局前: count=0, items=['init']
+  函数结果/异常: UnboundLocalError: cannot access local variable 'count' where it is not associated with a value
+  全局后: count=0, items=['init']
+
+[2 重绑定 count，有 global]
+  全局前: count=0, items=['init']
+  函数结果/异常: 1
+  全局后: count=1, items=['init']
+
+[3 原地 append，无 global]
+  全局前: count=1, items=['init']
+  函数结果/异常: ['init', 'appended']
+  全局后: count=1, items=['init', 'appended']
+
+[4 重绑定列表，无 global]
+  全局前: count=1, items=['init', 'appended']
+  函数结果/异常: UnboundLocalError: cannot access local variable 'items' where it is not associated with a value
+  全局后: count=1, items=['init', 'appended']
+
+[5 重绑定列表，有 global]
+  全局前: count=1, items=['init', 'appended']
+  函数结果/异常: ['init', 'appended', 'rebound_with_global']
+  全局后: count=1, items=['init', 'appended', 'rebound_with_global']
+

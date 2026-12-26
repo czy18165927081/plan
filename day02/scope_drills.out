@@ -1,0 +1,12 @@
+编号 | AI 参考预测 | 实际结果 | 是否一致
+------------------------------------------------------------------------
+1 局部遮蔽全局 | 99 | 99 | 一致
+2 先读后写 | UnboundLocalError | UnboundLocalError: cannot access local variable 'TOP' where it is not associated with a value | 一致
+3 global 重绑定 | 11 | 11 | 一致
+4 列表原地 append | [1, 2] | [1, 2] | 一致
+5 列表重新绑定 | UnboundLocalError | UnboundLocalError: cannot access local variable 'BOX' where it is not associated with a value | 一致
+6 读取 Enclosing | E | E | 一致
+7 nonlocal 改写 | 5 | 5 | 一致
+8 global 与 Enclosing 并存 | inner 读到=2, 外层 n=1, 模块 TOP=21 | inner 读到=2, 外层 n=1, 模块 TOP=21 | 一致
+
+最终全局状态：TOP=21, BOX=[1, 2]
