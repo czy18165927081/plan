@@ -1,0 +1,25 @@
+案例 1 裸计时 sleep(0.05) 耗时: 0.0504 秒
+案例 1 耗时不低于 0.04 秒: True
+案例 2 调用被 @timer 装饰的函数:
+  原函数 short_task 执行完毕
+  计时：short_task 耗时 0.0305 秒
+案例 3 手动包装后与原函数是否同一对象: False
+案例 3 调用手动包装:
+  手动版任务执行
+  计时：manual_task 耗时 0.0104 秒
+案例 3 调用 @timer 版本:
+  语法糖版任务执行
+  计时：sugar_task 耗时 0.0102 秒
+案例 4 两个函数各自被装饰:
+  任务 A 完成
+  计时：task_a 耗时 0.0203 秒
+  任务 B 完成
+  计时：task_b 耗时 0.0403 秒
+案例 4 task_a 包装名: wrapper | 闭包中保留的原函数名: task_a
+案例 4 task_b 包装名: wrapper | 闭包中保留的原函数名: task_b
+  计时：compute_total 耗时 0.0000 秒
+案例 5 未装饰时原函数应返回: 500500
+案例 5 被 @timer 包装后调用方收到: None
+案例 5 收到的类型: NoneType
+案例 6 调用带参函数失败: TypeError timer.<locals>.wrapper() takes 0 positional arguments but 2 were given
+案例 6 闭包中原函数的参数个数: 2

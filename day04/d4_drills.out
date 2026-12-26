@@ -1,0 +1,35 @@
+题 01 错误版装饰后的值: None
+题 01 错误版调用: TypeError 'NoneType' object is not callable
+题 01 修正版调用:
+  题 01 修正版包装体执行
+  题 01 原函数执行
+题 02 开始装饰（还没有手动调用）
+  题 02 错误版包装体执行
+  题 02 原函数执行
+题 02 错误版装饰后的值: None
+题 02 错误版调用: TypeError 'NoneType' object is not callable
+题 02 修正版调用:
+  题 02 修正版包装体执行
+  题 02 原函数执行
+题 03 错误版调用:
+  题 03 错误版包装体执行完毕
+题 03 修正版调用:
+  题 03 原函数 work_fixed 执行
+  题 03 修正版：包装体检测到原函数已执行
+题 04 错误版调用:
+  题 04 原函数执行
+题 04 错误版异常: TypeError unsupported operand type(s) for -: 'float' and 'builtin_function_or_method'
+题 04 修正版调用:
+  题 04 原函数 work_fixed 执行
+  题 04 修正版耗时 0.0104 秒
+题 05 错误版调用:
+  题 05 原函数 work_bad 执行
+  题 05 错误版 elapsed = -0.020284 秒
+  题 05 错误版 elapsed 为负数: True
+题 05 修正版调用:
+  题 05 原函数 work_fixed 执行
+  题 05 修正版 elapsed = 0.020429 秒
+  题 05 修正版 elapsed 为正数: True
+题 06 未被包装的 total 应返回 3；被包装后调用 total() 收到: None
+题 06 被包装后调用 add(1, 2): TypeError case_06_known_limits_observe_only.<locals>.timer_bad.<locals>.wrapper() takes 0 positional arguments but 2 were given
+题 06 D4 不修：返回值转发与参数转发均登记为 D5 目标
