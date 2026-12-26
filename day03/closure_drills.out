@@ -1,0 +1,8 @@
+题 01: 12
+题 02: [3, 3, 3, 3]
+题 03: [0, 1, 2, 3]
+题 04: (1, 2, 1, 3)
+题 05: UnboundLocalError: cannot access local variable 'n' where it is not associated with a value
+题 06: (1, 99)
+题 07: (['a', 'b'], ['a', 'b'])
+题 08: ('L:True', 'L:False', 'L:True', (3, True))

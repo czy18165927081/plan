@@ -1,0 +1,11 @@
+案例 1 闭包三要素: 15
+案例 1 是否有闭包单元: True
+案例 2 返回值: 6
+案例 2 是否有闭包单元: False
+案例 3 内层返回: Enclosing
+案例 3 模块全局: Global
+案例 3 自由变量名: ('NAME',)
+案例 4 连续调用: 1 2 3
+案例 5 co_freevars: ('message',)
+案例 5 cell_contents: ('hello',)
+案例 6 结果: 2
