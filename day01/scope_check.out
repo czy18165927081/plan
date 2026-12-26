@@ -1,0 +1,5 @@
+例1 只读全局: 100
+例2 赋值建局部: 局部 全局
+例3 global 修改: 1 2 2
+例4 UnboundLocalError: UnboundLocalError cannot access local variable 'value' where it is not associated with a value
+例5 遮蔽: 局部名 全局名

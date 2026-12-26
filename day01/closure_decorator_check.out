@@ -1,0 +1,9 @@
+== 闭包 ==
+double(5) = 10 triple(5) = 15
+counter_a: 1 2 3
+counter_b: 1 2
+== 装饰器两种写法 ==
+[timer] slow_add 耗时 0.000003s
+函数写法结果: 7
+[timer] decorated_add 耗时 0.000000s
+语法糖写法结果: 7

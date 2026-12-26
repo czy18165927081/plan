@@ -1,0 +1,16 @@
+A
+q01: B
+q02: 3 11 7
+q03: 1 2
+q04: [1, 2] [1, 2] True
+q05: (6, 'tuple')
+q06: ({'name': '蔡', 'age': 20}, 'dict')
+q07: (1, 2, 3)
+q08: 100
+q09: local global
+q10: 1 2 2
+q11: UnboundLocalError cannot access local variable 'value' where it is not associated with a value
+q12a: 10 14
+timer: before
+timer: after
+q12b: 7
