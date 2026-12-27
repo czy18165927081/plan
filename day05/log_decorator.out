@@ -1,0 +1,27 @@
+=== 案例 1：位置参数与返回值 ===
+[log_calls] 调用 add(args=(2, 3), kwargs={})
+[log_calls] 返回 add -> 5
+  add(2, 3) -> 5
+=== 案例 2：关键字参数（kwargs 字典按传入顺序打印） ===
+[log_calls] 调用 add(args=(), kwargs={'b': 10, 'a': 4})
+[log_calls] 返回 add -> 14
+  add(b=10, a=4) -> 14
+=== 案例 3：位置参数 + 关键字参数 + 字典返回值 ===
+[log_calls] 调用 register(args=('小明', 20), kwargs={'active': False})
+[log_calls] 返回 register -> {'name': '小明', 'age': 20, 'active': False}
+  register('小明', 20, active=False) -> {'name': '小明', 'age': 20, 'active': False}
+=== 案例 4：原函数返回 None 也会如实打印 ===
+[log_calls] 调用 notify(args=('记得交作业',), kwargs={})
+  通知内容：记得交作业
+[log_calls] 返回 notify -> None
+  notify('记得交作业') -> None
+=== 案例 5：@wraps 保住名称、文档与签名 ===
+  register.__name__ / __doc__: register / '登记一个演示用户，返回资料字典。'
+  inspect.signature(register): (name, age, *, active=True)
+  register.__wrapped__ 是否存在: True
+=== 案例 6：异常向上冒，不伪装成“返回 None” ===
+[log_calls] 调用 divide(args=(6, 2), kwargs={})
+[log_calls] 返回 divide -> 3.0
+  divide(6, 2) -> 3.0
+[log_calls] 调用 divide(args=(6, 0), kwargs={})
+  调用方捕获: ZeroDivisionError 除数不能为 0

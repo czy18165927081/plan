@@ -1,0 +1,16 @@
+=== 案例 1：访客访问 member 接口被拒绝 ===
+  view_profile('阿杰') 被拒绝 -> PermissionError: 权限不足：view_profile 需要至少 member 角色，当前角色为 'guest'
+=== 案例 2：member 访问 member 接口成功 ===
+  view_profile('阿杰') -> 查看 阿杰 的个人资料
+=== 案例 3：member 访问 admin 接口被拒绝 ===
+  delete_account('temp_user') 被拒绝 -> PermissionError: 权限不足：delete_account 需要至少 admin 角色，当前角色为 'member'
+=== 案例 4：admin 访问 admin 接口成功（并可按等级访问 member 接口） ===
+  delete_account('temp_user') -> 已删除账号：temp_user（演示）
+  view_profile('阿杰') -> 查看 阿杰 的个人资料
+=== 案例 5：current_user 缺少 role 时默认拒绝 ===
+  view_profile('阿杰') 被拒绝 -> PermissionError: 权限不足：view_profile 需要至少 member 角色，当前角色为 None
+=== 案例 6：只有通过的调用才进入函数体；@wraps 保留元信息 ===
+  audit_trail: [('view_profile', '阿杰'), ('delete_account', 'temp_user'), ('view_profile', '阿杰')]
+  view_profile.__name__ / __doc__: view_profile / '查看指定用户的资料。'
+  inspect.signature(view_profile): (username)
+  __wrapped__ 存在: True

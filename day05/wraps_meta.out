@@ -1,0 +1,30 @@
+=== 案例 1：不写 @wraps 与写 @wraps 的元信息对照 ===
+  plain_transfer: wrapper / None
+  wrapped_transfer: transfer / '转账：amount 为正数时返回 True。'
+  wrapped_transfer.__wrapped__ is transfer: True
+  transfer(10) -> True
+  WRAPPER_ASSIGNMENTS = ('__module__', '__name__', '__qualname__', '__doc__', '__annotate__', '__type_params__')
+  WRAPPER_UPDATES = ('__dict__',)
+=== 案例 2：inspect.signature 跟随 __wrapped__ ===
+  plain_transfer 签名: (*args, **kwargs)
+  wrapped_transfer 签名: (amount: int, *, note: str = '无') -> bool
+  transfer 原签名: (amount: int, *, note: str = '无') -> bool
+=== 案例 3：注解与自定义属性（__dict__）保留 ===
+  transfer.__annotations__: {'amount': <class 'int'>, 'note': <class 'str'>, 'return': <class 'bool'>}
+  wrapped_transfer.__annotations__: {'amount': <class 'int'>, 'note': <class 'str'>, 'return': <class 'bool'>}
+  wrapped_transfer.retries: 3
+=== 案例 4：通用计时装饰器 + @wraps，元信息与返回值都在 ===
+  [timed] multiply 耗时 0.0000 秒
+  multiply(6, 7) -> 42
+  multiply.__name__ / __doc__: multiply / '返回 a * b。'
+=== 案例 5：多个装饰器叠放，各层都使用 @wraps ===
+  headline('D5') -> [*D5!*]
+  headline.__name__ / __doc__: headline / '给标题加装饰。'
+  绕过两层直接调用原函数: D5!
+=== 案例 6：装饰实例方法也保留元信息与签名 ===
+  [record_call] increase 返回 2
+  counter.increase(2) -> 2
+  [record_call] increase 返回 5
+  counter.increase(step=3) -> 5
+  Counter.increase.__name__ / __doc__: increase / '增加 step 并返回新值。'
+  inspect.signature(Counter.increase): (self, step=1)

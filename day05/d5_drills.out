@@ -1,0 +1,32 @@
+题 01 错误版 add(2, 3): 5
+题 01 错误版 add(a=2, b=3): TypeError case_01_missing_kwargs.<locals>.timer_bad.<locals>.wrapper() got an unexpected keyword argument 'a'
+题 01 修正版 add_fixed(2, 3): 5
+题 01 修正版 add_fixed(a=2, b=3): 5
+  [题 02 错误版] 进入包装器
+  [题 02 错误版] 原函数 add 正在执行
+题 02 错误版 add(2, 3) 返回值: None （期望 5）
+  [题 02 修正版] 进入包装器
+  [题 02 修正版] 原函数 add_fixed 正在执行
+  [题 02 修正版] 拿到返回值: 5
+题 02 修正版 add_fixed(2, 3) 返回值: 5
+题 03 错误版 format_score('小明', score=98): TypeError case_03_not_unpacked.<locals>.format_score() takes 1 positional argument but 2 were given
+题 03 修正版 format_score_fixed('小明', score=98): 小明: 98 分
+题 04 错误版 @repeat_bad(2) 之后 announce 的绑定值: None
+题 04 错误版调用 announce(): TypeError 'NoneType' object is not callable
+  题 04 修正版 announce_fixed 执行一次
+  题 04 修正版 announce_fixed 执行一次
+题 04 修正版 announce_fixed(): 公告完成
+题 05 错误版 fetch_order(1001, detailed=True): 订单 1001（详细=True）
+题 05 错误版 __name__: wrapper
+题 05 错误版 __doc__: None
+题 05 错误版 signature: (*args, **kwargs)
+题 05 修正版 fetch_order_fixed(1001, detailed=True): 订单 1001（详细=True）
+题 05 修正版 __name__: fetch_order_fixed
+题 05 修正版 __doc__: '查询订单详情（演示）。'
+题 05 修正版 signature: (order_id, *, detailed=False)
+题 05 修正版 __wrapped__ 存在: True
+  [题 06 错误版] 审批函数体已执行，金额=5000
+题 06 错误版 approve_budget(5000) 返回值: None （期望 '已批准 5000 元'）
+  [题 06 修正版] 审批函数体已执行，金额=5000
+题 06 修正版 approve_budget_fixed(5000) 返回值: 已批准 5000 元
+题 06 修正版非管理员仍被拒绝: PermissionError 需要 admin 角色
